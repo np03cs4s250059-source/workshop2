@@ -1,0 +1,365 @@
+/* ============================================================
+   RESET & BASE STYLES
+   ============================================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a29;
+    font-family: 'Poppins', sans-serif;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: #7562e0;
+    width: 0%;
+    z-index: 2000;
+    transition: width 0.2s ease-out;
+}
+
+/* ============================================================
+   HERO SECTION WITH VIDEO BACKGROUND
+   ============================================================ */
+#hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+#video-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 10%;
+    z-index: 1000;
+}
+
+.nav-links {
+    list-style: none;
+    display: none;
+    flex-direction: column;
+    gap: 1.5rem;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2rem;
+    border-radius: 8px;
+    backdrop-filter: blur(8px);
+    font-size: 25px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #065cfc;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* Mobile menu open state */
+.nav-links.open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    right: 10%;
+    min-width: 200px;
+}
+
+/* ============================================================
+   HERO CONTENT
+   ============================================================ */
+.hero-content h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    margin-top: 240px;
+}
+
+.hero-content p {
+    font-size: clamp(1.1rem, 4vw, 1.25rem);
+    max-width: 700px;
+    opacity: 0.9;
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+section {
+    padding: 5rem 10%;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: #7562e0;
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #7562e0;
+    margin: 1rem auto;
+    border-radius: 2px;
+}
+
+/* ============================================================
+   SKILLS GRID
+   ============================================================ */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.skill-card {
+    background: #31313f;
+    padding: 1.5rem;
+    border-radius: 12px;
+    width: 160px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(117, 98, 224, 0.2);
+}
+
+.skill-card i {
+    font-size: 2.8rem;
+    color: #7562e0;
+    margin-bottom: 0.8rem;
+}
+
+/* ============================================================
+   PROGRAMMING LANGUAGES SECTION
+   ============================================================ */
+#languages .skills-container {
+    gap: 2rem;
+}
+
+#languages .skill-card {
+    width: 280px;
+    text-align: center;
+    padding: 2rem 1.5rem;
+}
+
+#languages .skill-card i {
+    display: block;
+    margin: 0 auto 1rem;
+    font-size: 3.5rem;
+}
+
+#languages .skill-card h3 {
+    color: #7562e0;
+    margin-bottom: 0.8rem;
+    font-size: 1.4rem;
+}
+
+#languages .skill-card p {
+    font-size: 0.95rem;
+    color: #e5e5e5;
+    line-height: 1.6;
+}
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+input,
+textarea {
+    background: #31313f;
+    border: none;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #7562e0;
+}
+
+.send {
+    background: #7562e0;
+    padding: 1rem;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.send:hover {
+    background: #5f50c7;
+}
+
+#form-message {
+    margin-top: 1rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: #111114;
+    color: #666680;
+    font-size: 0.9rem;
+}
+
+/* ============================================================
+   SOCIAL MEDIA SECTION
+   ============================================================ */
+#social {
+    text-align: center;
+    padding: 5rem 10%;
+}
+
+#social p {
+    margin: 1rem 0 3.5rem;
+    color: #cccccc;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+    flex-wrap: wrap;
+}
+
+.social-icons a {
+    width: 70px;
+    height: 70px;
+    background: #31313f;
+    color: #ffffff;
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.35s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.social-icons a:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 30px rgba(117, 98, 224, 0.4);
+}
+
+.social-icons a:nth-child(1):hover {
+    background: #1877f2;
+}
+
+.social-icons a:nth-child(2):hover {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2b5e, #405de6);
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+@media (min-width: 768px) {
+    .navbar {
+        padding: 1.5rem 10%;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        background: none;
+        padding: 0;
+        gap: 3rem;
+        
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-content h1 {
+        font-size: 4.5rem;
+    }
+}
+
+/* ============================================================
+   FIX NAVBAR TOP SPACING — *ONLY CHANGE YOU WANTED*
+   ============================================================ */
+#hero {
+    justify-content: flex-start;   /* Moves content upward */
+    padding-top: 2rem;             /* Small breathing space */
+}
+
+.navbar {
+    margin-top: 0;                 /* Removes any extra spacing */
+}
